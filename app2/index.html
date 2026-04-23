@@ -1,0 +1,23 @@
+<!doctype html>
+<!-- 页面根标签，声明语言为英语 -->
+<html lang="en">
+  <head>
+    <!-- 指定文档使用 UTF-8 编码，防止中文或特殊符号乱码 -->
+    <meta charset="UTF-8" />
+    <!-- 网站的图标 (favicon)，引用的是网站根目录下的 svg 图标 -->
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <!-- 响应式网页设计必备神句：让页面按设备真实屏幕宽度比例渲染，不要瞎缩放 -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <!-- 浏览器标签卡上显示的标题文字 -->
+    <title>app2</title>
+  </head>
+  <body>
+    <!-- ！！！这是整个 React 应用的超级大门！！！
+         React 所有的页面内容最终都会被打包并无缝“塞”进这个 id 为 root 的 div 里 -->
+    <div id="root"></div>
+    
+    <!-- Vite 大杀器特性：直接使用浏览器原生支持的 ESM(模块化 script) 引入你的主入口代码 -->
+    <!-- 浏览器会直接加载 src/main.jsx，然后在开发环境中由 Vite 瞬间在后台提供解析，非常快 -->
+    <script type="module" src="/src/main.jsx"></script>
+  </body>
+</html>

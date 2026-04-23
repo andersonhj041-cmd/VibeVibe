@@ -1,0 +1,38 @@
+/* 引入 Tailwind CSS 的核心样式 */
+@import "tailwindcss";
+
+/* 定义全局 CSS 变量 (亮色模式) */
+:root {
+  /* 背景色: 白色 */
+  --background: #ffffff;
+  /* 前景色(文字颜色): 深灰/接近黑色 */
+  --foreground: #171717;
+}
+
+/* 扩展或内联自定义 Tailwind 主题变量 */
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --font-sans: var(--font-geist-sans);
+  --font-mono: var(--font-geist-mono);
+}
+
+/* 媒体查询: 当用户的系统设置为暗色模式时 */
+@media (prefers-color-scheme: dark) {
+  :root {
+    /* 黑暗模式背景色: 深黑 */
+    --background: #0a0a0a;
+    /* 黑暗模式前景色: 浅灰/偏白 */
+    --foreground: #ededed;
+  }
+}
+
+/* 针对 body 也就是页面主体的全局样式设置 */
+body {
+  /* 使用前面定义的背景色变量 */
+  background: var(--background);
+  /* 使用前面定义的前景色变量 */
+  color: var(--foreground);
+  /* 设置默认字体栈 */
+  font-family: Arial, Helvetica, sans-serif;
+}

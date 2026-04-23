@@ -1,0 +1,37 @@
+{
+  "compilerOptions": {
+    "target": "ES2017", // 代码被编译后的目标 JS 版本(现代浏览器通常都支持 ES2017)
+    "lib": ["dom", "dom.iterable", "esnext"], // 告诉 TS 懂哪些内置对象，比如浏览器的 DOM API (document/window) 和最新 JS 语法
+    "allowJs": true, // 允许你在 TS 项目里混着写旧时代的 .js 文件，方便老代码迁移
+    "skipLibCheck": true, // 【提升速度神器】跳过检查你装的第三方库的 TS 类型声明文件，因为作者发出来基本是对的
+    "strict": true, // 开启最严格的 TypeScript 类型安全检查(帮你消灭掉潜在的低级报错)
+    "noEmit": true, // TypeScript 只负责警告你语法问题，不用帮我生成 JS 出来。因为生成代码的活交给了 Next.js 里的底层打包器 SWC 处理。
+    "esModuleInterop": true, // 增强兼容性，允许你的新代码无缝地引入旧的第三方库模块
+    "module": "esnext", // 使用最新的模块化标准 (import/export)
+    "moduleResolution": "bundler", // 告诉 TS “我用的是现代打包工具，你去按照 webpack/vite/next 的逻辑找包”
+    "resolveJsonModule": true, // 允许你直接通过 import data from './xxx.json' 导入 JSON 数据
+    "isolatedModules": true, // 确保每个文件可以单独被安全地编译(为了匹配 SWC 打包器的能力限制)
+    "jsx": "react-jsx", // 让 TS 支持 React 的 JSX 网页标签语言写法，不需要手动 import React 
+    "incremental": true, // 开启增量编译，保存上一次代码编译的“存档快照”，下次只编译你新改的代码，速度飞起
+    "plugins": [
+      {
+        "name": "next" // 启用 Next.js 给 TS 专门开的小外挂(能更好地检查 Next.js 特有代码逻辑是否有误)
+      }
+    ],
+    "paths": {
+      // 设置快捷路径“别名”。把 `@/` 指向项目的根目录
+      // 以后你想导入组件不用写 `../../components/xxx` 了，直接写 `@/components/xxx` 即可
+      "@/*": ["./*"] 
+    }
+  },
+  "include": [
+    // 告诉 typescript 去哪些文件里捉虫查拼写：
+    "next-env.d.ts", // 第一名是 Next.js 自己生成的类型库
+    "**/*.ts", // 代表本项目所有任意深度的所有 ts 文件
+    "**/*.tsx", // 以及所有的带有 React 界面的 tsx 文件
+    ".next/types/**/*.ts", // Next.js 打包时偷偷产出的额外类型文件
+    ".next/dev/types/**/*.ts", 
+    "**/*.mts" 
+  ],
+  "exclude": ["node_modules"] // “别去检查 node_modules 这座代码大山”，不然你的项目卡得不能动
+}

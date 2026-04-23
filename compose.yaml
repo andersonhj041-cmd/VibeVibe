@@ -1,0 +1,10 @@
+services:
+  app1:
+    image: app1
+    build:
+      context: app1
+      dockerfile: ./Dockerfile
+    environment:
+      NODE_ENV: production
+    ports:
+      - 3000:3000
