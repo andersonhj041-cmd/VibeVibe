@@ -1,0 +1,103 @@
+.item {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.85rem 1rem;
+  border-bottom: 1px solid var(--color-border);
+  transition: background var(--transition-fast);
+  animation: fadeIn 0.25s ease;
+  position: relative;
+}
+
+.item:first-child {
+  border-top: 1px solid var(--color-border);
+}
+
+.item:hover {
+  background: var(--color-surface-hover);
+}
+
+.item.removing {
+  animation: fadeOut 0.2s ease forwards;
+}
+
+/* Checkbox */
+.checkbox {
+  appearance: none;
+  width: 20px;
+  height: 20px;
+  min-width: 20px;
+  border: 2px solid var(--color-text-muted);
+  border-radius: 50%;
+  cursor: pointer;
+  transition: all var(--transition-base);
+  position: relative;
+}
+
+.checkbox:hover {
+  border-color: var(--color-primary);
+}
+
+.checkbox:checked {
+  background: linear-gradient(135deg, var(--color-primary), var(--color-accent));
+  border-color: transparent;
+}
+
+.checkbox:checked::after {
+  content: '✓';
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  color: white;
+  font-size: 0.65rem;
+  font-weight: 700;
+}
+
+/* Text */
+.text {
+  flex: 1;
+  font-size: 0.95rem;
+  line-height: 1.5;
+  cursor: default;
+  user-select: none;
+  transition: all var(--transition-base);
+  word-break: break-word;
+}
+
+.textCompleted {
+  text-decoration: line-through;
+  opacity: 0.45;
+  color: var(--color-text-muted);
+}
+
+/* Edit input */
+.editInput {
+  flex: 1;
+  padding: 0.25rem 0.5rem;
+  font-size: 0.95rem;
+  background: var(--color-surface-elevated);
+  border: 1px solid var(--color-border-focus);
+  border-radius: var(--radius-sm);
+  color: var(--color-text);
+  box-shadow: var(--shadow-glow);
+}
+
+/* Delete button */
+.deleteBtn {
+  opacity: 0;
+  color: var(--color-text-muted);
+  font-size: 0.8rem;
+  padding: 0.35rem 0.5rem;
+  border-radius: var(--radius-sm);
+  transition: all var(--transition-fast);
+}
+
+.item:hover .deleteBtn {
+  opacity: 1;
+}
+
+.deleteBtn:hover {
+  color: var(--color-danger);
+  background: var(--color-danger-glow);
+}

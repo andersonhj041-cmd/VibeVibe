@@ -1,0 +1,29 @@
+.group {
+  display: flex;
+  gap: 0.25rem;
+}
+
+.btn {
+  padding: 0.3rem 0.7rem;
+  font-size: 0.75rem;
+  font-weight: 500;
+  color: var(--color-text-muted);
+  border-radius: var(--radius-full);
+  transition: all var(--transition-fast);
+  letter-spacing: 0.01em;
+}
+
+.btn:hover {
+  color: var(--color-text);
+  background: var(--color-surface-hover);
+}
+
+.active {
+  color: var(--color-primary);
+  background: var(--color-primary-glow);
+}
+
+.active:hover {
+  color: var(--color-primary);
+  background: var(--color-primary-glow);
+}

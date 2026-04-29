@@ -1,0 +1,50 @@
+.wrapper {
+  margin-bottom: 1.5rem;
+  position: relative;
+}
+
+.inputRow {
+  display: flex;
+  align-items: center;
+  gap: 0;
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  transition: all var(--transition-base);
+  overflow: hidden;
+}
+
+.inputRow:focus-within {
+  border-color: var(--color-border-focus);
+  box-shadow: var(--shadow-glow);
+  background: var(--color-surface-hover);
+}
+
+.input {
+  flex: 1;
+  padding: 0.85rem 1rem;
+  font-size: 1rem;
+  color: var(--color-text);
+  background: transparent;
+}
+
+.input::placeholder {
+  color: var(--color-text-muted);
+}
+
+.counter {
+  font-size: 0.7rem;
+  color: var(--color-text-muted);
+  padding-right: 0.75rem;
+  white-space: nowrap;
+  user-select: none;
+  transition: color var(--transition-fast);
+}
+
+.counterWarn {
+  color: var(--color-danger);
+}
+
+.shaking {
+  animation: shake 0.4s ease;
+}

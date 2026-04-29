@@ -36,3 +36,5 @@ docker-compose.override.yml
 *.tsbuildinfo
 *.sqlite
 *.db
+*.db-wal
+*.db-shm
